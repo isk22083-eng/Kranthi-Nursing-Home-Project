@@ -1,0 +1,10 @@
+# Kranthi Nursing Home
+
+User-agent: *
+
+Allow: /
+
+# Private admin endpoints
+Disallow: /admin-dashboard
+Disallow: /admin-logout
+Disallow: /admin-update-appointment

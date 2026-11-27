@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Kranthi Nursing Home</display-name>
+    <error-page>
+    <error-code>404</error-code>
+    <location>/404.html</location>
+</error-page>
+<error-page>
+    <error-code>500</error-code>
+    <location>/500.html</location>
+</error-page>
+<error-page>
+    <error-code>403</error-code>
+    <location>/403.html</location>
+</error-page>
+
+    <!-- =====================================
+         SECURITY HEADERS FILTER
+    ====================================== -->
+
+    <filter>
+        <filter-name>SecurityHeadersFilter</filter-name>
+
+        <filter-class>
+            org.apache.catalina.filters.HttpHeaderSecurityFilter
+        </filter-class>
+
+        <!-- Prevent clickjacking -->
+        <init-param>
+            <param-name>antiClickJackingEnabled</param-name>
+            <param-value>true</param-value>
+        </init-param>
+
+        <init-param>
+            <param-name>antiClickJackingOption</param-name>
+            <param-value>SAMEORIGIN</param-value>
+        </init-param>
+
+        <!-- Prevent MIME-type sniffing -->
+        <init-param>
+            <param-name>blockContentTypeSniffingEnabled</param-name>
+            <param-value>true</param-value>
+        </init-param>
+
+        <!-- Enable XSS protection header -->
+        <init-param>
+            <param-name>xssProtectionEnabled</param-name>
+            <param-value>true</param-value>
+        </init-param>
+
+    </filter>
+
+    <!-- Apply security headers to all requests -->
+    <filter-mapping>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+
+    <!-- =====================================
+         SESSION SECURITY CONFIGURATION
+    ====================================== -->
+
+    <session-config>
+
+        <!-- Session expires after 30 minutes -->
+        <session-timeout>30</session-timeout>
+
+        <cookie-config>
+
+            <!-- Prevent JavaScript access to session cookie -->
+            <http-only>true</http-only>
+
+        </cookie-config>
+
+    </session-config>
+
+</web-app>

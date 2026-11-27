@@ -1,0 +1,18 @@
+# Database backups and exports
+database-backup/
+*.sql
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Maven build output
+target/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Windows files
+Thumbs.db
+.DS_Store
